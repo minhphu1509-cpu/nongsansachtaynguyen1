@@ -1,8 +1,8 @@
 
 import React, { useState } from 'react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import Chatbot from '@/components/Chatbot';
+import Navbar from '@/ui/Navbar';
+import Footer from '@/ui/Footer';
+import Chatbot from '@/ui/Chatbot';
 import Home from '@/pages/Home';
 import Products from '@/pages/Products';
 import Contact from '@/pages/Contact';
@@ -22,7 +22,7 @@ import { INITIAL_PRODUCTS, INITIAL_BLOG_POSTS, INITIAL_FAQS, INITIAL_TEAM, INITI
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<Page>(Page.Home);
-  
+
   // Data States
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>(INITIAL_BLOG_POSTS);
@@ -30,7 +30,7 @@ const App: React.FC = () => {
   const [team, setTeam] = useState<TeamMember[]>(INITIAL_TEAM);
   const [portfolioItems, setPortfolioItems] = useState<PortfolioItem[]>(INITIAL_PORTFOLIO);
   const [promotions, setPromotions] = useState<Promotion[]>(INITIAL_PROMOTIONS);
-  
+
   // E-commerce States
   const [cart, setCart] = useState<CartItem[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -76,7 +76,7 @@ const App: React.FC = () => {
         return <OrderSuccess onPageChange={setCurrentPage} />;
       case Page.Admin:
         return (
-          <Admin 
+          <Admin
             products={products} setProducts={setProducts}
             blogPosts={blogPosts} setBlogPosts={setBlogPosts}
             faqs={faqs} setFaqs={setFaqs}
@@ -100,12 +100,12 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col font-sans selection:bg-green-100 selection:text-green-900 bg-stone-50">
-      <Navbar 
-        currentPage={currentPage} 
+      <Navbar
+        currentPage={currentPage}
         onPageChange={(p) => {
           setCurrentPage(p);
           window.scrollTo({ top: 0, behavior: 'smooth' });
-        }} 
+        }}
         cartCount={cart.reduce((sum, item) => sum + item.quantity, 0)}
       />
       <main className="flex-grow">
@@ -113,10 +113,10 @@ const App: React.FC = () => {
       </main>
       <Footer onPageChange={setCurrentPage} />
       <Chatbot />
-      
+
       {/* Decorative BG Pattern */}
       <div className="fixed top-0 left-0 -z-10 w-full h-full pointer-events-none opacity-[0.02]">
-        <svg width="100%" height="100%"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#166534"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)" /></svg>
+        <svg width="100%" height="100%"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#166534" /></pattern></defs><rect width="100%" height="100%" fill="url(#dots)" /></svg>
       </div>
     </div>
   );
